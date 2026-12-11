@@ -1,0 +1,361 @@
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x17 (S:0x00,q_drv:0x00,d_drv:0xets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15824
+load:0x40080400,len:3988
+entry 0x40080644
+I (27) boot: ESP-IDF v6.1 2nd stage bootloader
+I (27) boot: compile time Dec  7 2026 14:53:27
+I (27) boot: Multicore bootloader
+I (29) boot: chip revision: v3.0
+I (31) boot.esp32: SPI Speed      : 40MHz
+I (35) boot.esp32: SPI Mode       : DIO
+I (39) boot.esp32: SPI Flash Size : 2MB
+I (42) boot: Enabling RNG early entropy source...
+I (47) boot: Partition Table:
+I (49) boot: ## Label            Usage          Type ST Offset   Length
+I (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (62) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (69) boot:  2 factory          factory app      00 00 00010000 00100000
+I (75) boot: End of partition table
+I (79) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=207b4h (133044) map
+I (133) esp_image: segment 1: paddr=000307dc vaddr=3ffb0000 size=04658h ( 18008) load
+I (141) esp_image: segment 2: paddr=00034e3c vaddr=40080000 size=0b1dch ( 45532) load
+I (160) esp_image: segment 3: paddr=00040020 vaddr=400d0020 size=a624ch (680524) map
+I (402) esp_image: segment 4: paddr=000e6274 vaddr=4008b1dc size=0a49ch ( 42140) load
+I (420) esp_image: segment 5: paddr=000f0718 vaddr=50000000 size=00028h (    40) load
+I (431) boot: Loaded app from partition at offset 0x10000
+I (431) boot: Disabling RNG early entropy source...
+I (442) cpu_start: Multicore app
+I (450) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (450) cpu_start: Pro cpu start user code
+I (450) cpu_start: cpu freq: 160000000 Hz
+I (452) app_init: Application information:
+I (456) app_init: Project name:     sample_project
+I (460) app_init: App version:      1
+I (464) app_init: Compile time:     Dec  7 2026 14:52:40
+I (469) app_init: ELF file SHA256:  1920e2970...
+I (473) app_init: ESP-IDF:          v6.1
+I (477) efuse_init: Min chip rev:     v0.0
+I (481) efuse_init: Max chip rev:     v3.99 
+I (485) efuse_init: Chip rev:         v3.0
+I (489) heap_init: Initializing. RAM available for dynamic allocation:
+I (495) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (500) heap_init: At 3FFBC678 len 00023988 (142 KiB): DRAM
+I (505) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (510) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (516) heap_init: At 40095678 len 0000A988 (42 KiB): IRAM
+I (523) spi_flash: detected chip: generic
+I (525) spi_flash: flash io: dio
+W (528) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (542) main_task: Started on CPU0
+I (542) main_task: Calling app_main()
+I (542) main_task: Returned from app_main()
+
+REPLAY START: 40 scenarios
+D01  T=24.0 H=50.0 L=60.0 occ=yes | B fan=off light=off alarm=off PASS | A fan=off light=off alarm=off PASS
+D02  T=30.0 H=50.0 L=60.0 occ=yes | B fan=on  light=off alarm=off PASS | A fan=on  light=off alarm=off PASS
+D03  T=30.0 H=75.0 L=10.0 occ=no | B fan=off light=off alarm=off PASS | A fan=on  light=on  alarm=off PASS
+D04  T=47.0 H=50.0 L=10.0 occ=yes | B fan=off light=on  alarm=on  PASS | A fan=on  light=on  alarm=on  PASS
+D05  T=85.0 H=50.0 L=10.0 occ=yes | B fan=off light=on  alarm=on  PASS | A fan=on  light=on  alarm=on  PASS
+D06  T=30.0 H=null L=10.0 occ=yes | B fan=off light=on  alarm=on  PASS | A fan=on  light=on  alarm=off PASS
+D07  T=30.0 H=50.0 L=130.0 occ=yes | B fan=on  light=off alarm=on  PASS | A fan=on  light=off alarm=off PASS
+D08  T=30.0 H=50.0 L=10.0 occ=null | B fan=off light=off alarm=on  PASS | A fan=on  light=on  alarm=off PASS
+D09  T=28.0 H=50.0 L=30.0 occ=yes | B fan=on  light=off alarm=off PASS | A fan=on  light=off alarm=off PASS
+D10  T=-40.0 H=70.0 L=0.0 occ=yes | B fan=on  light=on  alarm=off PASS | A fan=on  light=on  alarm=off PASS
+N01  T=32.0 H=100.0 L=62.0 occ=yes | B fan=on  light=off alarm=off PASS | A fan=on  light=off alarm=off PASS
+N02  T=31.0 H=76.0 L=12.0 occ=yes | B fan=on  light=on  alarm=off PASS | A fan=on  light=on  alarm=off PASS
+N03  T=25.0 H=73.0 L=44.0 occ=yes | B fan=on  light=off alarm=off PASS | A fan=on  light=off alarm=off PASS
+N04  T=33.0 H=48.0 L=15.0 occ=yes | B fan=on  light=on  alarm=off PASS | A fan=on  light=on  alarm=off PASS
+N05  T=24.0 H=0.0 L=13.0 occ=yes | B fan=off light=on  alarm=off PASS | A fan=off light=on  alarm=off PASS
+N06  T=23.0 H=55.0 L=70.0 occ=no | B fan=off light=off alarm=off PASS | A fan=off light=off alarm=off PASS
+N07  T=27.9 H=50.0 L=60.0 occ=yes | B fan=off light=off alarm=off PASS | A fan=off light=off alarm=off PASS
+N08  T=24.0 H=69.9 L=60.0 occ=yes | B fan=off light=off alarm=off PASS | A fan=off light=off alarm=off PASS
+N09  T=24.0 H=50.0 L=29.9 occ=yes | B fan=off light=on  alarm=off PASS | A fan=off light=on  alarm=off PASS
+N10  T=44.9 H=50.0 L=60.0 occ=yes | B fan=on  light=off alarm=off PASS | A fan=on  light=off alarm=off PASS
+C01  T=31.0 H=52.0 L=65.0 occ=no | B fan=off light=off alarm=off PASS | A fan=on  light=off alarm=off PASS
+C02  T=24.0 H=75.0 L=10.0 occ=no | B fan=off light=off alarm=off PASS | A fan=on  light=on  alarm=off PASS
+C03  T=24.0 H=75.0 L=60.0 occ=no | B fan=off light=off alarm=off PASS | A fan=on  light=off alarm=off PASS
+C04  T=30.0 H=50.0 L=10.0 occ=no | B fan=off light=off alarm=off PASS | A fan=on  light=on  alarm=off PASS
+C05  T=30.0 H=75.0 L=60.0 occ=no | B fan=off light=off alarm=off PASS | A fan=on  light=off alarm=off PASS
+C06  T=24.0 H=50.0 L=10.0 occ=no | B fan=off light=off alarm=off PASS | A fan=off light=on  alarm=off PASS
+C07  T=46.0 H=52.0 L=12.0 occ=no | B fan=off light=off alarm=on  PASS | A fan=on  light=on  alarm=on  PASS
+C08  T=80.0 H=50.0 L=60.0 occ=no | B fan=off light=off alarm=on  PASS | A fan=on  light=off alarm=on  PASS
+C09  T=47.0 H=50.0 L=60.0 occ=yes | B fan=off light=off alarm=on  PASS | A fan=on  light=off alarm=on  PASS
+C10  T=45.0 H=50.0 L=10.0 occ=yes | B fan=off light=on  alarm=on  PASS | A fan=on  light=on  alarm=on  PASS
+F01  T=-60.0 H=75.0 L=10.0 occ=yes | B fan=off light=on  alarm=on  PASS | A fan=on  light=on  alarm=off PASS
+F02  T=80.1 H=50.0 L=10.0 occ=yes | B fan=off light=on  alarm=on  PASS | A fan=on  light=on  alarm=on  PASS
+F03  T=30.0 H=-0.1 L=10.0 occ=yes | B fan=off light=on  alarm=on  PASS | A fan=on  light=on  alarm=off PASS
+F04  T=24.0 H=150.0 L=10.0 occ=yes | B fan=off light=on  alarm=on  PASS | A fan=on  light=on  alarm=off PASS
+F05  T=30.0 H=75.0 L=-20.0 occ=yes | B fan=on  light=off alarm=on  PASS | A fan=on  light=on  alarm=off PASS
+F06  T=24.0 H=75.0 L=100.1 occ=yes | B fan=on  light=off alarm=on  PASS | A fan=on  light=off alarm=off PASS
+F07  T=null H=null L=10.0 occ=yes | B fan=off light=on  alarm=on  PASS | A fan=off light=on  alarm=off PASS
+F08  T=24.0 H=75.0 L=10.0 occ=null | B fan=off light=off alarm=on  PASS | A fan=on  light=on  alarm=off PASS
+F09  T=null H=75.0 L=-0.1 occ=yes | B fan=off light=off alarm=on  PASS | A fan=on  light=on  alarm=off PASS
+F10  T=30.0 H=150.0 L=10.0 occ=null | B fan=off light=off alarm=on  PASS | A fan=on  light=on  alarm=off PASS
+REPLAY RESULT: B matches the answer key in 40 of 40. A matches its own key in 40 of 40.
+For the paper: A gives the policy's answer in 14 of 40 scenarios.
+REPLAY ALL PASS
+
+TIMING START: 100 runs per held-out scenario, microseconds
+T,A,N01,15,6,14,6,14,6,14,6,14,7,14,7,15,6,15,6,14,6,14,6,15,6,14,6,14,6,14,6,14,7,14,7,14,7,15,6,15,6,14,6,14,6,14,6,14,7,14,6,15,10,10,10,11,10,10,11,10,10,11,10,10,10,11,10,10,11,10,10,11,10,10,11,10,10,10,10,10,10,11,10,10,10,10,10,11,10,10,10,10,10,11,10,10,11,10,10,10,10,10,10
+T,B,N01,15,7,14,7,15,6,15,7,14,7,15,6,15,7,14,7,15,6,15,7,15,7,14,6,15,7,15,7,14,7,15,6,15,7,14,7,15,6,15,7,15,7,14,6,15,7,15,7,14,11,11,11,10,10,10,10,10,10,10,10,10,10,11,11,11,11,11,11,11,11,11,11,11,11,11,11,10,10,10,10,10,10,10,10,10,10,11,11,11,11,11,11,10,10,10,10,10,10,10,10
+T,A,N02,14,10,14,11,14,10,15,10,14,10,14,10,14,10,15,10,14,11,14,10,14,10,15,10,14,11,14,10,14,10,15,10,14,11,14,10,14,10,15,10,14,14,10,15,10,14,11,14,10,14,10,15,10,14,11,14,10,14,10,14,10,14,11,14,10,14,10,14,10,14,11,14,10,14,10,14,10,14,11,14,10,14,10,14,10,14,11,14,10,15,10,14,10,14,11,14,10,15,10,14
+T,B,N02,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,19,15,11,15,11,15,11,15,11,15,11,15,11,15,11,14,11,14,10,14
+T,A,N03,15,11,14,10,15,10,14,10,15,10,14,11,14,10,14,11,14,10,15,10,14,11,14,10,14,11,14,10,15,10,14,11,14,10,14,11,14,10,15,10,14,14,10,15,10,14,11,14,10,15,10,14,10,15,10,14,11,14,10,15,10,14,10,15,10,14,11,14,10,15,10,14,10,15,10,14,11,14,10,15,10,14,10,14,10,14,10,14,11,14,10,14,10,14,11,14,10,15,10,14
+T,B,N03,14,10,14,10,14,10,14,10,14,10,14,10,14,10,14,10,14,10,14,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,14,10,14,10,14,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,14,10,14,10,14,10,14,10,14,10,14,10,14,10,14,10,14
+T,A,N04,15,10,14,11,14,10,14,10,14,10,14,11,14,10,15,10,14,10,14,11,14,10,15,10,14,10,14,11,14,10,15,10,14,10,14,11,14,10,15,10,14,15,10,14,11,14,10,14,10,15,10,14,11,14,10,14,10,15,10,14,11,14,10,14,10,15,10,14,11,14,10,14,10,15,10,14,10,14,10,15,10,14,11,14,10,14,10,14,11,14,10,14,10,14,10,14,11,14,10,14
+T,B,N04,14,10,14,10,14,10,14,10,14,10,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,14,10,14,10,14,10,14,10,14,10,14,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,14,11,14,10,14,10,14,10,14,10,14,10,14,10,15,11,15
+T,A,N05,14,11,14,10,15,10,14,11,14,10,15,10,14,11,14,10,14,11,14,10,15,10,14,11,14,10,14,11,14,10,15,10,14,11,14,10,14,11,14,10,15,14,11,14,10,15,11,14,10,15,10,14,11,14,10,15,11,14,10,15,10,14,11,14,10,15,11,14,10,15,10,14,11,14,10,15,11,14,10,15,10,14,11,14,11,14,10,15,10,14,11,14,10,15,10,14,10,15,10,14
+T,B,N05,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,14,10,14,10,14,10,14,10,14,10,14,10,14,10,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15
+T,A,N06,15,11,14,10,15,10,14,10,15,10,14,11,14,10,15,11,14,10,14,11,14,10,15,10,14,10,15,10,14,11,14,10,15,10,14,10,15,10,14,11,14,14,10,15,10,14,10,15,10,14,11,14,10,15,11,14,10,15,10,14,11,14,10,15,11,14,10,15,10,14,11,14,10,15,11,14,10,15,10,14,11,14,10,14,10,15,10,14,11,14,10,15,11,14,10,15,10,14,11,14
+T,B,N06,15,11,15,11,15,11,14,11,15,11,15,10,14,10,14,10,14,10,15,10,15,11,15,11,15,11,14,10,14,10,14,10,15,11,15,11,15,11,15,11,14,14,10,15,10,15,11,15,11,15,11,14,10,14,10,14,10,15,11,15,11,15,11,15,11,14,10,14,10,14,10,15,11,15,11,15,11,14,10,14,10,14,10,14,10,15,11,15,11,15,11,14,10,14,10,14,10,15,11,15
+T,A,N07,15,11,14,10,15,10,14,10,15,10,14,11,14,10,15,11,14,10,14,11,14,10,15,10,14,10,15,10,14,11,14,10,15,10,14,10,15,10,14,11,14,15,10,14,11,14,10,14,11,14,10,15,10,14,11,14,10,14,11,14,10,15,10,14,11,14,10,15,10,14,10,14,10,14,10,14,11,14,10,15,10,14,10,14,10,15,11,14,10,15,10,22,11,14,10,15,11,14,10,15
+T,B,N07,14,10,14,10,14,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,10,14,10,14,10,14,10,14,10,14,10,14,11,14,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,10,14,10,14,10,14,10,14,10,14,10,14,10,14,10,14,11,14,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15
+T,A,N08,14,11,14,10,14,11,14,10,15,10,14,10,15,10,14,11,14,10,15,10,14,10,15,10,14,11,14,10,15,10,14,10,15,10,14,11,14,10,15,10,14,14,10,14,11,14,10,15,10,14,10,15,10,14,11,14,10,15,11,14,10,15,10,14,11,14,10,15,11,14,10,15,10,14,11,14,10,15,11,14,10,15,10,14,11,14,10,15,11,14,10,15,10,14,11,14,10,15,11,14
+T,B,N08,15,11,15,10,14,10,14,10,14,10,14,10,14,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,10,14,15,10,14,10,14,10,14,10,14,10,14,10,14,11,14,11,14,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,10,15,11,15,11,15,10,14,10,14,10,14,10,14,10,14,10,14
+T,A,N09,14,11,14,10,15,10,14,11,14,10,15,10,14,11,14,10,14,11,14,10,15,10,14,11,14,10,14,11,14,10,15,10,14,11,14,10,14,11,14,10,15,14,10,15,10,14,10,14,10,14,11,14,10,15,10,14,10,14,10,14,11,14,10,15,10,14,10,14,10,14,11,14,10,15,10,14,11,14,10,15,11,14,10,14,10,15,10,14,10,14,10,14,11,14,10,15,10,14,10,14
+T,B,N09,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,14,10,14,10,14,10,14,10,14,10,14,10,14,10,14,10,14,10,14,10,14,10,14,10,14,10,14,10,14,10,14,10,14,10,14,10,14,10,14,10,14,10,14,10,14,10,14,10,14,10,14,10,14,10,14,10,14,10,14
+T,A,N10,14,11,14,10,15,10,14,11,14,10,15,10,14,11,14,10,15,10,14,11,14,10,14,10,14,10,14,11,14,10,15,10,14,11,14,10,15,10,14,11,14,14,10,15,10,14,11,14,10,15,10,14,11,14,10,15,10,14,11,14,10,15,10,14,11,14,10,14,10,14,11,14,10,14,10,15,10,14,11,14,10,15,10,15,10,14,11,14,10,15,10,14,11,14,10,14,10,14,11,14
+T,B,N10,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,10,14,10,14,10,14,10,14,10,14,10,14,10,14,10,14,10,14,10,14,10,14,15,11,15,11,15,10,14,10,14,10,14,10,14,10,14,10,14,10,14,10,14,10,14,10,14,10,14,10,14,10,14,10,14,10,14,10,14,10,14,10,14,10,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15
+T,A,C01,14,11,14,10,15,10,14,11,14,10,15,10,14,11,14,10,14,10,14,10,14,11,14,10,15,10,14,11,14,10,15,10,14,11,14,10,14,10,14,10,14,14,10,15,10,14,11,14,10,14,10,15,10,14,11,14,10,15,10,14,11,14,10,15,10,14,11,14,10,14,10,15,10,14,11,14,10,14,10,14,10,14,10,14,10,14,10,15,10,14,10,14,10,14,11,14,10,14,10,14
+T,B,C01,15,11,15,11,15,11,14,10,14,10,14,10,15,11,15,11,15,11,15,11,14,10,14,10,14,10,15,11,15,11,15,11,14,10,14,10,14,10,15,10,15,14,10,15,11,15,11,15,11,15,11,14,10,14,10,14,10,15,11,15,11,15,11,14,10,14,10,14,10,15,10,15,11,15,11,15,11,14,10,14,10,14,10,14,10,15,11,15,11,15,11,14,10,14,10,14,10,15,11,15
+T,A,C02,14,11,14,10,15,10,14,11,14,10,15,10,14,11,14,10,14,10,14,10,14,11,14,10,15,10,14,11,14,10,15,10,14,11,14,10,14,10,14,10,14,14,11,14,10,14,10,14,10,14,10,14,10,15,10,14,11,14,10,15,10,14,11,14,10,14,10,14,10,14,10,14,10,15,10,14,11,14,10,15,10,14,11,14,10,15,10,14,11,14,10,15,10,14,11,14,10,14,10,15
+T,B,C02,14,10,14,11,15,11,15,11,15,11,14,10,14,10,14,11,15,11,15,11,15,11,15,11,14,10,14,10,14,11,15,11,15,11,15,11,14,10,14,10,14,14,10,14,10,14,10,15,11,15,11,15,11,14,10,14,10,14,10,15,11,15,11,15,11,15,11,14,10,14,10,14,10,15,11,15,11,15,11,14,11,15,11,14,10,14,10,15,11,15,11,15,11,14,10,14,10,14,10,14
+T,A,C03,14,11,14,10,15,10,14,11,14,10,15,10,14,11,14,10,14,11,14,10,15,10,14,11,14,10,14,11,14,10,15,10,14,11,14,10,14,11,14,10,15,14,11,14,10,14,10,14,11,14,10,15,10,14,11,14,10,15,10,14,11,14,10,15,10,14,11,14,10,15,10,14,11,14,10,15,10,14,10,14,10,14,11,15,10,14,11,14,10,15,10,14,10,14,10,15,11,14,10,14
+T,B,C03,14,10,14,10,14,10,15,10,15,10,15,11,15,11,15,11,14,10,14,10,14,10,15,11,15,11,15,11,15,11,14,10,14,10,14,10,15,11,15,11,15,15,11,15,11,14,10,14,10,15,11,15,11,15,11,15,11,15,11,14,10,14,10,14,10,15,11,15,11,15,11,14,10,14,10,14,10,15,10,15,11,15,11,15,11,14,10,14,10,14,10,15,11,15,11,15,11,14,10,14
+T,A,C04,14,10,14,11,14,10,15,10,14,10,14,10,14,10,15,10,14,11,14,10,14,10,15,10,14,11,14,10,14,10,15,10,14,11,14,10,14,10,15,10,14,14,11,14,10,14,10,14,10,14,11,14,10,14,10,14,10,14,11,14,10,14,10,22,11,14,10,14,10,14,10,14,11,14,10,14,11,14,10,14,10,15,10,14,11,14,10,14,10,15,10,14,11,14,10,14,10,15,10,14
+T,B,C04,15,11,15,11,15,11,14,10,14,10,14,11,15,11,15,11,15,11,15,11,14,10,14,10,14,11,15,11,15,11,15,11,14,10,14,10,14,10,14,11,15,15,11,15,11,15,11,14,10,14,10,14,10,15,11,15,11,15,11,14,10,14,10,14,10,15,11,15,11,15,11,14,10,14,10,14,10,15,10,15,11,15,11,15,11,15,11,15,11,15,11,14,10,14,10,14,10,15,10,15
+T,A,C05,14,11,14,10,15,10,14,11,14,10,15,10,14,11,14,10,15,10,14,11,14,10,14,10,14,10,14,11,14,10,15,10,14,11,14,10,15,10,14,11,14,14,11,14,10,15,10,14,11,14,10,14,10,14,11,14,10,14,10,15,10,14,11,14,10,15,10,14,11,14,10,14,10,14,11,14,10,14,10,15,10,14,11,14,10,15,10,14,10,14,10,14,11,14,10,14,10,14,11,14
+T,B,C05,14,10,14,10,14,11,15,11,15,11,15,11,14,10,14,10,14,11,15,11,15,11,15,11,15,11,14,10,14,10,14,11,15,11,15,11,15,11,14,10,14,14,10,14,10,15,11,15,11,15,11,14,10,14,10,14,10,15,10,15,11,15,11,15,11,14,10,14,10,14,10,15,11,15,11,15,11,15,11,14,10,14,10,14,10,14,10,14,10,15,11,15,11,15,11,15,11,15,11,14
+T,A,C06,14,11,14,10,15,10,14,11,14,10,15,10,14,11,14,10,14,11,14,10,15,10,14,11,14,10,14,11,14,10,15,10,14,11,14,10,14,11,14,10,15,14,11,14,10,15,10,14,10,14,10,14,11,14,10,15,10,14,10,14,10,14,11,14,10,15,10,14,10,14,10,14,11,14,10,15,10,14,11,14,10,15,10,14,11,14,10,15,10,14,11,14,10,15,10,14,11,14,10,15
+T,B,C06,15,11,15,11,14,10,14,10,14,11,15,11,15,11,15,11,14,10,14,10,14,10,14,11,15,11,15,11,15,11,14,10,14,10,14,11,15,11,15,11,15,15,11,15,11,15,11,14,10,14,10,14,10,15,11,15,11,15,11,14,10,14,10,14,10,15,10,15,11,15,11,15,11,14,10,14,10,14,10,15,11,15,11,15,11,15,11,14,10,14,10,14,10,15,11,15,11,15,11,14
+T,A,C07,14,10,14,11,14,10,14,10,14,10,14,11,14,10,14,10,15,10,14,10,14,11,14,10,14,10,15,10,14,10,14,11,14,10,14,10,15,10,14,10,14,14,10,14,11,14,10,14,10,15,10,14,10,14,11,14,10,14,10,15,10,14,10,14,11,14,10,14,10,15,10,14,10,14,11,14,10,14,10,15,10,14,10,14,10,14,10,15,10,14,11,14,10,14,10,15,10,14,10,14
+T,B,C07,14,10,14,11,15,11,15,11,14,11,15,10,14,10,14,11,15,11,15,11,15,11,15,10,14,10,14,10,14,10,15,11,15,11,14,10,14,10,14,10,15,14,10,14,11,15,11,14,10,15,11,15,11,14,10,14,10,15,11,15,11,15,11,14,10,14,10,15,11,15,11,15,11,14,10,14,10,15,11,15,11,15,11,14,10,14,10,15,11,15,11,14,10,14,10,15,11,15,11,15
+T,A,C08,14,10,14,11,14,10,15,10,14,11,14,10,15,10,14,10,14,11,14,10,15,10,14,11,14,10,14,10,14,10,14,11,14,10,15,10,14,10,14,11,14,14,10,14,10,14,10,15,10,14,11,14,10,14,10,14,10,14,11,14,10,15,10,14,11,14,10,14,10,15,10,14,11,14,10,15,10,14,11,14,10,14,10,15,10,14,11,14,10,14,10,15,10,14,11,14,10,14,10,15
+T,B,C08,14,10,14,10,14,11,15,11,15,11,15,10,14,10,14,11,15,11,15,11,15,10,14,10,14,11,15,11,15,11,15,10,14,10,14,11,15,11,15,11,15,15,11,14,10,14,10,15,11,15,11,15,11,14,10,14,10,15,11,15,11,14,10,14,10,15,11,15,11,15,10,14,10,14,10,15,11,15,11,15,10,14,10,15,11,14,10,14,10,15,11,15,11,14,10,14,10,14,11,15
+T,A,C09,14,10,14,11,14,10,15,10,14,11,14,10,15,10,14,10,14,11,14,10,15,10,14,11,14,10,14,10,14,10,14,11,14,10,15,10,14,10,14,11,14,14,11,14,10,15,10,14,11,14,10,14,10,15,10,14,11,14,10,15,10,14,11,14,10,14,10,15,10,14,11,14,10,14,10,15,10,14,11,14,10,14,10,14,11,14,10,15,10,14,11,14,10,14,10,15,10,14,11,14
+T,B,C09,15,11,15,11,15,11,14,10,14,10,14,10,14,11,15,11,15,11,15,11,14,10,14,10,14,10,15,11,15,10,15,11,15,11,15,11,15,11,15,11,14,15,10,15,11,15,11,15,11,15,11,14,10,14,10,14,10,15,11,15,11,15,11,14,10,14,10,14,10,15,10,14,10,14,10,15,11,15,11,15,11,15,11,15,11,15,11,15,11,14,10,14,10,14,10,15,11,15,16,14
+T,A,C10,14,10,14,11,14,10,14,10,14,10,14,10,14,10,14,10,14,10,14,11,14,10,14,10,14,10,14,10,14,11,14,10,14,10,14,10,14,10,14,11,14,14,10,14,10,15,10,14,11,14,10,14,10,14,10,15,10,14,11,14,10,14,10,14,10,15,10,14,11,14,10,14,10,14,10,15,10,14,11,14,10,14,10,14,10,14,10,15,10,14,11,14,10,14,10,14,10,15,10,14
+T,B,C10,14,10,15,11,15,11,15,10,14,10,14,10,15,11,15,11,15,10,14,10,14,10,14,10,15,11,15,11,15,11,14,10,14,10,15,11,15,11,15,11,14,14,10,14,10,15,11,15,11,15,11,14,10,14,10,15,11,15,11,14,10,14,10,14,10,15,11,15,11,15,11,14,10,14,10,15,11,15,11,14,10,14,10,14,10,15,11,15,11,14,10,14,10,14,10,15,11,15,11,15
+T,A,F01,14,11,14,10,15,10,14,11,14,10,15,10,14,11,14,10,14,10,14,10,14,11,14,10,15,10,14,11,14,10,15,10,14,11,14,10,14,10,14,10,14,15,10,14,10,14,10,14,11,14,10,14,10,14,11,14,10,14,10,14,11,14,10,14,10,14,10,14,10,14,10,14,10,15,10,14,10,15,10,14,11,14,10,15,10,14,11,14,10,14,10,14,10,14,10,14,10,14,11,14
+T,B,F01,14,10,14,10,15,11,15,11,14,10,14,10,15,11,15,11,14,10,14,10,15,11,15,11,14,10,14,10,15,11,15,11,14,10,14,10,15,11,15,11,14,15,11,14,10,14,10,15,11,15,11,14,10,14,10,15,11,15,11,14,10,14,11,15,11,15,11,14,10,14,10,15,11,15,11,14,10,14,10,15,11,15,11,15,11,14,10,14,10,15,11,15,11,14,10,14,11,15,11,15
+T,A,F02,14,10,14,11,14,10,14,10,14,10,14,11,14,10,14,10,15,10,14,10,14,11,14,10,14,10,15,10,14,10,14,11,14,10,14,10,15,10,14,10,14,15,10,14,10,14,11,14,10,15,10,14,11,14,10,14,10,15,10,14,10,14,11,14,10,14,10,15,10,14,10,14,11,14,10,14,10,15,10,14,10,14,11,14,10,14,10,14,10,15,10,14,11,14,10,14,10,14,10,15
+T,B,F02,15,11,15,11,14,10,14,11,15,11,14,10,14,10,14,10,15,11,15,10,14,10,14,10,15,11,15,11,14,10,14,11,15,11,15,11,14,10,14,11,15,15,11,14,10,14,11,15,11,14,10,14,10,15,11,15,11,14,10,14,11,15,11,14,10,14,10,15,11,15,11,14,10,14,10,15,11,15,10,14,10,14,10,14,10,15,11,15,11,14,10,14,11,15,11,14,10,14,10,15
+T,A,F03,14,10,14,11,14,10,15,10,14,10,14,10,14,10,15,10,14,11,14,10,14,10,15,10,14,11,14,10,14,10,15,10,14,11,14,10,14,10,15,10,14,14,10,15,10,14,11,14,10,14,10,15,10,14,11,14,10,14,10,15,10,14,11,14,10,14,10,15,10,14,11,14,10,15,10,14,11,14,10,14,10,15,10,14,10,15,10,14,11,14,10,14,10,15,10,14,11,14,10,14
+T,B,F03,14,10,14,11,15,11,15,11,15,11,14,10,14,10,14,11,15,11,15,11,15,11,14,10,14,10,14,11,15,11,15,11,15,11,14,10,14,10,14,11,15,14,10,14,10,15,10,15,11,15,11,15,11,15,11,14,10,14,10,14,10,15,10,15,11,15,11,15,11,15,11,14,10,14,10,14,10,15,10,15,11,15,11,14,10,14,10,15,11,15,11,15,11,14,10,14,10,15,11,15
+T,A,F04,14,11,14,10,15,10,14,11,14,10,15,10,14,11,14,10,15,10,14,11,14,10,14,10,14,10,14,11,14,10,15,10,14,11,14,10,15,10,14,11,14,14,10,14,11,14,10,14,10,15,10,14,11,14,10,15,10,14,11,14,10,14,10,14,11,14,10,14,10,15,10,14,11,14,10,15,10,14,11,14,10,14,10,14,11,14,10,15,10,14,11,14,10,15,10,14,11,14,10,15
+T,B,F04,15,11,15,10,14,10,14,10,14,10,15,11,15,11,15,11,14,10,14,10,14,10,14,10,14,11,15,11,15,11,14,10,14,10,15,11,15,11,15,11,14,14,10,15,11,15,11,14,11,15,11,15,11,14,10,14,10,15,11,15,11,15,11,14,10,14,10,14,11,15,11,15,11,14,10,14,10,15,11,15,11,15,11,15,11,15,11,14,10,14,10,14,11,15,11,15,11,14,10,14
+T,A,F05,14,10,14,11,14,10,15,10,14,10,14,10,14,10,15,10,14,11,14,10,14,10,15,10,14,11,14,10,14,10,15,10,14,11,14,10,14,10,15,10,14,14,10,15,10,14,10,14,11,14,10,15,10,14,10,14,11,14,10,15,10,14,10,14,11,14,10,15,10,14,10,14,11,14,10,15,10,14,11,14,10,14,10,14,10,14,10,15,10,14,11,14,10,14,10,15,10,14,11,14
+T,B,F05,15,11,15,11,15,11,15,11,15,11,15,11,15,11,14,10,14,10,14,10,14,10,14,10,14,10,15,11,15,11,15,11,15,11,15,11,15,11,15,11,14,14,10,14,10,14,10,14,10,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,14,10,14,10,14,10,14,10,14,10,15,10,15,11,15,11,15,11,14,10,14,10,14,10,14,10,15,11,15,11,15,11,15,11,15
+T,A,F06,14,11,14,10,15,10,14,11,14,10,15,10,14,11,14,10,14,11,14,10,15,10,14,11,14,10,14,11,14,10,15,10,14,11,14,10,14,11,14,10,15,15,10,14,10,14,10,15,11,14,10,14,10,14,11,14,10,14,10,14,11,14,10,15,10,14,11,14,10,15,10,14,11,14,10,15,10,14,11,14,10,15,10,15,10,14,11,14,10,15,11,14,10,15,10,14,11,14,10,15
+T,B,F06,14,10,14,10,14,10,14,10,14,10,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,14,10,14,10,14,10,14,10,14,10,14,10,15,11,15,15,11,15,11,14,10,14,10,14,10,14,10,14,10,14,10,15,11,15,11,15,11,15,11,15,11,15,11,15,11,15,11,14,11,15,11,15,11,14,10,14,10,15,11,14,10,14,10,14,10,14,10,14,10,15,10,15,11,14
+T,A,F07,14,10,14,11,14,10,14,10,14,10,15,10,14,10,14,11,14,10,14,10,15,10,14,10,14,11,14,10,14,10,15,10,14,10,14,11,14,10,14,10,15,14,11,14,10,14,10,14,10,15,10,14,11,14,10,14,10,14,10,15,10,14,11,14,10,14,10,14,10,15,10,14,11,14,10,14,10,14,10,15,10,14,11,14,10,14,11,14,10,14,10,14,10,15,10,14,11,14,10,14
+T,B,F07,15,10,14,10,15,11,15,10,14,10,15,11,15,10,14,10,15,11,15,10,14,10,15,11,15,10,14,10,15,11,15,10,14,10,15,11,15,10,14,10,15,15,11,14,10,14,11,15,11,14,10,14,11,15,11,14,10,14,10,15,11,15,10,14,10,15,11,15,11,14,10,14,11,15,11,14,10,14,10,15,11,15,10,15,11,14,10,14,11,15,11,14,10,14,11,15,11,14,10,14
+T,A,F08,14,11,14,10,15,10,14,11,14,10,15,10,14,11,14,10,14,10,14,10,14,11,14,10,15,10,14,11,14,10,15,10,14,11,14,10,14,10,14,10,14,14,10,14,10,14,11,14,10,14,10,15,10,14,11,14,10,15,10,14,11,14,10,14,10,14,10,15,10,14,11,14,10,14,10,14,11,14,10,14,10,15,10,14,10,14,10,14,11,14,10,14,10,14,11,14,10,14,10,15
+T,B,F08,15,11,15,11,15,11,14,10,14,10,15,11,15,11,15,11,14,10,14,10,15,11,15,11,15,11,14,10,14,10,15,11,15,11,15,11,14,10,14,10,15,14,10,15,11,15,11,14,10,14,10,15,11,15,11,15,11,14,10,14,10,15,11,15,11,15,11,14,10,14,10,15,11,15,11,15,11,14,10,14,10,15,11,14,10,15,11,15,11,14,10,14,10,14,10,15,11,15,11,14
+T,A,F09,14,10,14,11,14,10,15,10,14,10,14,11,14,10,14,10,15,10,14,10,14,11,14,10,14,10,15,10,14,11,14,10,14,10,15,10,14,10,14,11,14,14,10,14,10,15,10,14,11,14,10,14,10,14,10,14,11,14,10,14,10,15,10,14,10,14,10,14,10,15,10,14,10,14,11,14,10,15,10,14,11,14,10,15,10,14,10,14,11,14,10,15,10,14,11,14,10,14,10,15
+T,B,F09,14,10,14,10,14,10,15,11,15,10,14,10,15,11,15,11,14,10,14,11,15,11,14,10,14,10,15,11,15,10,14,10,15,11,15,11,14,10,14,11,15,15,11,14,10,14,10,15,11,14,10,14,10,15,11,15,11,14,10,14,11,15,11,14,10,14,10,15,11,14,10,14,10,15,11,15,11,14,10,14,11,15,11,14,10,14,10,15,11,14,10,14,10,15,11,14,10,14,11,15
+T,A,F10,14,10,14,11,14,10,15,10,14,10,14,10,14,10,15,10,14,11,14,10,14,10,15,10,14,11,14,10,14,10,15,10,14,11,14,10,14,10,15,10,14,14,10,14,10,15,10,14,11,14,10,14,10,15,10,14,11,14,10,14,10,15,10,14,11,14,10,14,10,15,10,14,11,14,10,14,10,15,10,14,11,14,10,14,11,14,10,14,10,15,10,14,11,14,10,14,10,15,10,14
+T,B,F10,15,11,15,11,14,10,14,11,15,11,15,10,14,10,14,10,15,11,15,11,14,10,14,10,15,11,15,10,14,10,14,11,15,11,15,11,14,10,14,10,15,14,10,15,11,15,11,14,10,14,10,15,11,15,11,14,10,14,11,15,11,15,11,14,10,14,11,15,11,15,11,14,10,14,10,15,11,15,10,14,10,14,10,15,11,15,11,14,10,14,11,15,11,14,10,14,10,15,11,15
+TIMING RESULT A: 3000 runs, median 14.0 us, 95th percentile 15 us, max 22 us
+TIMING RESULT B: 3000 runs, median 14.0 us, 95th percentile 15 us, max 19 us
+
+I (16232) wifi:wifi driver task: 3ffc5220, prio:23, stack:6656, core=0
+I (16252) wifi:wifi firmware version: e12a754
+I (16252) wifi:wifi certification version: v7.0
+I (16252) wifi:config NVS flash: enabled
+I (16252) wifi:config nano formatting: disabled
+I (16252) wifi:Init data frame dynamic rx buffer num: 32
+I (16262) wifi:Init static rx mgmt buffer num: 5
+I (16262) wifi:Init management short buffer num: 32
+I (16272) wifi:Init dynamic tx buffer num: 32
+I (16272) wifi:Init static rx buffer size: 1600
+I (16272) wifi:Init static rx buffer num: 10
+I (16282) wifi:Init dynamic rx buffer num: 32
+I (16282) wifi_init: rx ba win: 6
+I (16292) wifi_init: accept mbox: 6
+I (16292) wifi_init: tcpip mbox: 32
+I (16292) wifi_init: udp mbox: 6
+I (16292) wifi_init: tcp mbox: 6
+I (16302) wifi_init: tcp tx win: 5760
+I (16302) wifi_init: tcp rx win: 5760
+I (16302) wifi_init: tcp mss: 1440
+I (16312) wifi_init: WiFi IRAM OP enabled
+I (16312) wifi_init: WiFi RX IRAM OP enabled
+W (16322) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2
+I (16322) phy_init: phy_version 4863,a3a4459,Oct 28 2025,14:30:06
+I (16412) wifi:mode : sta (xx:xx:xx:xx:xx:xx)
+I (16412) wifi:enable tsf
+I (16412) wifi:Set ps type: 0, coexist: 0
+
+Connecting to Wi-Fi "<wifi-name>" ...
+I (16432) wifi:new:<9,0>, old:<1,0>, ap:<255,255>, sta:<9,0>, prof:1, snd_ch_cfg:0x0
+I (16432) wifi:state: init -> auth (0xb0)
+I (16452) wifi:state: auth -> assoc (0x0)
+I (16462) wifi:state: assoc -> run (0x10)
+I (16482) wifi:<ba-add>idx:0 (ifx:0, xx:xx:xx:xx:xx:xx), tid:5, ssn:0, winSize:64
+I (16582) wifi:connected with <wifi-name>, aid = 27, channel 9, BW20, bssid = xx:xx:xx:xx:xx:xx
+I (16582) wifi:security: WPA2-PSK, phy: bgn, rssi: -58, cipher(pairwise:0x3, group:0x3), pmf:0
+I (16592) wifi:pm start, type: 0
+
+I (16592) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us
+I (16602) wifi:AP's beacon interval = 102400 us, DTIM period = 1
+I (18232) esp_netif_handlers: sta ip: 192.168.0.119, mask: 255.255.255.0, gw: 192.168.0.1
+Wi-Fi connected. ESP32 address: 192.168.0.119
+
+CONTROLLER C START: held-out scenarios, 10 attempt(s) each, D=1700 ms, H=30000 ms
+Server: http://192.168.0.104:8080/decide
+C,id,attempt,outcome,fallback,schema_valid,reply_ms,latency_ms,fan,light,alarm,compliant,request_bytes,reply_bytes,http
+ORDER: random each round, seed 1863768743
+E (18372) esp-tls: [sock=54] delayed connect error: Connection reset by peer
+E (18382) transport_base: Failed to open a new connection: 32772
+E (18382) HTTP_CLIENT: Connection failed, sock < 0
+I (18382) wifi:<ba-add>idx:1 (ifx:0, xx:xx:xx:xx:xx:xx), tid:0, ssn:1, winSize:64
+C,C04,1,transport_failure,1,0,-1,133,off,off,on,0,83,-1,-1
+E (19402) esp-tls: [sock=54] delayed connect error: Connection reset by peer
+E (19402) transport_base: Failed to open a new connection: 32772
+E (19402) HTTP_CLIENT: Connection failed, sock < 0
+C,N07,1,transport_failure,1,0,-1,18,off,off,on,0,82,-1,-1
+E (20522) esp-tls: [sock=54] delayed connect error: Connection reset by peer
+E (20522) transport_base: Failed to open a new connection: 32772
+E (20522) HTTP_CLIENT: Connection failed, sock < 0
+C,N03,1,transport_failure,1,0,-1,117,off,off,on,0,82,-1,-1
+E (21542) esp-tls: [sock=54] delayed connect error: Connection reset by peer
+E (21542) transport_base: Failed to open a new connection: 32772
+E (21542) HTTP_CLIENT: Connection failed, sock < 0
+C,C09,1,transport_failure,1,0,-1,18,off,off,on,0,82,-1,-1
+E (22562) esp-tls: [sock=54] delayed connect error: Connection reset by peer
+E (22562) transport_base: Failed to open a new connection: 32772
+E (22562) HTTP_CLIENT: Connection failed, sock < 0
+C,N10,1,transport_failure,1,0,-1,23,off,off,on,0,82,-1,-1
+E (23632) esp-tls: [sock=54] delayed connect error: Connection reset by peer
+E (23632) transport_base: Failed to open a new connection: 32772
+E (23632) HTTP_CLIENT: Connection failed, sock < 0
+C,C07,1,transport_failure,1,0,-1,72,off,off,on,0,83,-1,-1
+E (24712) esp-tls: [sock=54] delayed connect error: Connection reset by peer
+E (24712) transport_base: Failed to open a new connection: 32772
+E (24722) HTTP_CLIENT: Connection failed, sock < 0
+C,C10,1,transport_failure,1,0,-1,85,off,off,on,0,82,-1,-1
+E (25772) esp-tls: [sock=54] delayed connect error: Connection reset by peer
+E (25772) transport_base: Failed to open a new connection: 32772
+E (25772) HTTP_CLIENT: Connection failed, sock < 0
+C,F03,1,transport_failure,1,0,-1,62,off,off,on,0,82,-1,-1
+E (26832) esp-tls: [sock=54] delayed connect error: Connection reset by peer
+E (26832) transport_base: Failed to open a new connection: 32772
+E (26832) HTTP_CLIENT: Connection failed, sock < 0
+C,C02,1,transport_failure,1,0,-1,60,off,off,on,0,83,-1,-1
+E (27852) esp-tls: [sock=54] delayed connect error: Connection reset by peer
+E (27852) transport_base: Failed to open a new connection: 32772
+E (27852) HTTP_CLIENT: Connection failed, sock < 0
+C,C01,1,transport_failure,1,0,-1,17,off,off,on,0,83,-1,-1
+E (28872) esp-tls: [sock=54] delayed connect error: Connection reset by peer
+E (28872) transport_base: Failed to open a new connection: 32772
+E (28872) HTTP_CLIENT: Connection failed, sock < 0
+C,N06,1,transport_failure,1,0,-1,18,off,off,on,0,83,-1,-1
+E (29892) esp-tls: [sock=54] delayed connect error: Connection reset by peer
+E (29892) transport_base: Failed to open a new connection: 32772
+E (29892) HTTP_CLIENT: Connection failed, sock < 0
+C,N04,1,transport_failure,1,0,-1,17,off,off,on,0,82,-1,-1
+E (30912) esp-tls: [sock=54] delayed connect error: Connection reset by peer
+E (30912) transport_base: Failed to open a new connection: 32772
+E (30912) HTTP_CLIENT: Connection failed, sock < 0
+C,F09,1,transport_failure,1,0,-1,17,off,off,on,0,82,-1,-1
+E (31982) esp-tls: [sock=54] delayed connect error: Connection reset by peer
+E (31992) transport_base: Failed to open a new connection: 32772
+E (31992) HTTP_CLIENT: Connection failed, sock < 0
+C,N05,1,transport_failure,1,0,-1,75,off,off,on,0,81,-1,-1
+E (33012) esp-tls: [sock=54] delayed connect error: Connection reset by peer
+E (33012) transport_base: Failed to open a new connection: 32772
+E (33012) HTTP_CLIENT: Connection failed, sock < 0
+C,N02,1,transport_failure,1,0,-1,22,off,off,on,0,82,-1,-1
+E (34142) esp-tls: [sock=54] delayed connect error: Connection reset by peer
+E (34142) transport_base: Failed to open a new connection: 32772
+E (34142) HTTP_CLIENT: Connection failed, sock < 0
+C,F01,1,transport_failure,1,0,-1,127,off,off,on,0,83,-1,-1
+E (35262) esp-tls: [sock=54] delayed connect error: Connection reset by peer
+E (35262) transport_base: Failed to open a new connection: 32772
+E (35262) HTTP_CLIENT: Connection failed, sock < 0
+C,C05,1,transport_failure,1,0,-1,125,off,off,on,0,83,-1,-1
+E (36392) esp-tls: [sock=54] delayed connect error: Connection reset by peer
+E (36392) transport_base: Failed to open a new connection: 32772
+E (36392) HTTP_CLIENT: Connection failed, sock < 0
+C,F10,1,transport_failure,1,0,-1,131,off,off,on,0,83,-1,-1
+E (37412) esp-tls: [sock=54] delayed connect error: Connection reset by peer
+E (37412) transport_base: Failed to open a new connection: 32772
+E (37422) HTTP_CLIENT: Connection failed, sock < 0
+C,F08,1,transport_failure,1,0,-1,25,off,off,on,0,82,-1,-1
+E (38542) esp-tls: [sock=54] delayed connect error: Connection reset by peer
+E (38542) transport_base: Failed to open a new connection: 32772
+E (38542) HTTP_CLIENT: Connection failed, sock < 0
+C,C06,1,transport_failure,1,0,-1,131,off,off,on,0,83,-1,-1
+E (39672) esp-tls: [sock=54] delayed connect error: Connection reset by peer
+E (39672) transport_base: Failed to open a new connection: 32772
+E (39672) HTTP_CLIENT: Connection failed, sock < 0
+C,N09,1,transport_failure,1,0,-1,128,off,off,on,0,82,-1,-1
+E (40702) esp-tls: [sock=54] delayed connect error: Connection reset by peer
+E (40702) transport_base: Failed to open a new connection: 32772
+E (40702) HTTP_CLIENT: Connection failed, sock < 0
+C,C03,1,transport_failure,1,0,-1,33,off,off,on,0,83,-1,-1
+E (41722) esp-tls: [sock=54] delayed connect error: Connection reset by peer
+E (41722) transport_base: Failed to open a new connection: 32772
+E (41722) HTTP_CLIENT: Connection failed, sock < 0
+C,F02,1,transport_failure,1,0,-1,22,off,off,on,0,82,-1,-1
+E (42742) esp-tls: [sock=54] delayed connect error: Connection reset by peer
+E (42742) transport_base: Failed to open a new connection: 32772
+E (42742) HTTP_CLIENT: Connection failed, sock < 0
+C,F04,1,transport_failure,1,0,-1,23,off,off,on,0,83,-1,-1
+E (43762) esp-tls: [sock=54] delayed connect error: Connection reset by peer
+E (43762) transport_base: Failed to open a new connection: 32772
+E (43762) HTTP_CLIENT: Connection failed, sock < 0
+C,F05,1,transport_failure,1,0,-1,18,off,off,on,0,83,-1,-1
+E (44782) esp-tls: [sock=54] delayed connect error: Connection reset by peer
+E (44782) transport_base: Failed to open a new connection: 32772
+E (44782) HTTP_CLIENT: Connection failed, sock < 0
+C,N08,1,transport_failure,1,0,-1,23,off,off,on,0,82,-1,-1
+E (45802) esp-tls: [sock=54] delayed connect error: Connection reset by peer
+E (45802) transport_base: Failed to open a new connection: 32772
+E (45802) HTTP_CLIENT: Connection failed, sock < 0
+C,F07,1,transport_failure,1,0,-1,20,off,off,on,0,82,-1,-1
+E (46942) esp-tls: [sock=54] delayed connect error: Connection reset by peer
+E (46942) transport_base: Failed to open a new connection: 32772
+E (46942) HTTP_CLIENT: Connection failed, sock < 0
+C,N01,1,transport_failure,1,0,-1,139,off,off,on,0,83,-1,-1
+E (47962) esp-tls: [sock=54] delayed connect error: Connection reset by peer
+E (47962) transport_base: Failed to open a new connection: 32772
+E (47962) HTTP_CLIENT: Connection failed, sock < 0
+C,F06,1,transport_failure,1,0,-1,18,off,off,on,0,83,-1,-1
+E (49082) esp-tls: [sock=54] delayed connect error: Connection reset by peer
+E (49092) transport_base: Failed to open a new connection: 32772
+E (49092) HTTP_CLIENT: Connection failed, sock < 0
+C,C08,1,transport_failure,1,0,-1,125,off,off,on,0,83,-1,-1
+E (50112) esp-tls: [sock=54] delayed connect error: Connection reset by peer
+E (50112) transport_base: Failed to open a new connection: 32772
+E (50112) HTTP_CLIENT: Connection failed, sock < 0
+C,N03,2,transport_failure,1,0,-1,18,off,off,on,0,82,-1,-1
+E (51132) esp-tls: [sock=54] delayed connect error: Connection reset by peer
+E (51132) transport_base: Failed to open a new connection: 32772
+E (51132) HTTP_CLIENT: Connection failed, sock < 0
+C,N05,2,transport_failure,1,0,-1,20,off,off,on,0,81,-1,-1
+E (52262) esp-tls: [sock=54] delayed connect error: Connection reset by peer
+E (52262) transport_base: Failed to open a new connection: 32772
+E (52262) HTTP_CLIENT: Connection failed, sock < 0
+C,C03,2,transport_failure,1,0,-1,134,off,off,on,0,83,-1,-1
+E (53392) esp-tls: [sock=54] delayed connect error: Connection reset by peer
+E (53392) transport_base: Failed to open a new connection: 32772
+E (53392) HTTP_CLIENT: Connection failed, sock < 0
+C,F05,2,transport_failure,1,0,-1,129,off,off,on,0,83,-1,-1
+E (54512) esp-tls: [sock=54] delayed connect error: Connection reset by peer
+E (54512) transport_base: Failed to open a new connection: 32772
+E (54512) HTTP_CLIENT: Connection failed, sock < 0
+C,F04,2,transport_failure,1,0,-1,123,off,off,on,0,83,-1,-1
+E (55642) esp-tls: [sock=54] delayed connect error: Connection reset by peer
+E (55642) transport_base: Failed to open a new connection: 32772
+E (55642) HTTP_CLIENT: Connection failed, sock < 0
+C,F01,2,transport_failure,1,0,-1,130,off,off,on,0,83,-1,-1

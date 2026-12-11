@@ -1,0 +1,47 @@
+# ---- Secrets: never publish ----
+project/server/secrets.env
+project/sample_project/main/settings.h
+*.env
+!*.example.env
+
+# ---- Build output (made again by idf.py build / pdflatex) ----
+build/
+managed_components/
+sdkconfig.old
+__pycache__/
+*.pyc
+
+# ---- Personal editor settings (contain local paths) ----
+project/sample_project/.vscode/
+
+# ---- Paper: outputs and files that are not ours to publish ----
+paper/*.pdf
+paper/overleaf-upload.zip
+paper/related-work-review.docx
+paper/main-changes.tex
+
+# ---- System files ----
+Thumbs.db
+Desktop.ini
+.DS_Store
+~$*
+
+# ---- Internal notes written for the outside reviewer (interim results) ----
+experiment-description-for-review.md
+
+# ---- Not needed to repeat the experiment ----
+# The paper source (the PDF is submitted separately; make_paper.py recreates paper/generated).
+paper/
+# Duplicates: every run folder holds its own copy as server.jsonl.
+project/server/logs/
+# Unused leftover from the ESP-IDF project template.
+project/sample_project/.devcontainer/
+# First trial runs of 2026-12-07 (not part of the results) and the old wiring test:
+# kept on the author's computer, not published (author's decision, 2026-12-11).
+project/results/archive/
+project/bringup_test_main.c
+# Working documents and generated reports (the scripts recreate the reports).
+run-plan-extra-sessions.md
+project/results/README.md
+project/results/summary-heldout.md
+project/results/**/report.md

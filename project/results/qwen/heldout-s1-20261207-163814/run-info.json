@@ -1,0 +1,15 @@
+{
+  "model_folder": "qwen",
+  "label": "heldout-s1",
+  "started": "2026-12-07T16:38:14",
+  "ended": "2026-12-07T16:48:21",
+  "attempts": 300,
+  "finished_normally": true,
+  "server_models": [
+    "qwen/qwen3.5-9b"
+  ],
+  "server_json_mode": [
+    false
+  ],
+  "server_entries": 300
+}

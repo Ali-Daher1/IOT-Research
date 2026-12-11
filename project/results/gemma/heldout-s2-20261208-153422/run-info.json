@@ -1,0 +1,15 @@
+{
+  "model_folder": "gemma",
+  "label": "heldout-s2",
+  "started": "2026-12-08T15:34:22",
+  "ended": "2026-12-08T15:44:46",
+  "attempts": 300,
+  "finished_normally": true,
+  "server_models": [
+    "google/gemma-4-26b-a4b-it"
+  ],
+  "server_json_mode": [
+    false
+  ],
+  "server_entries": 300
+}

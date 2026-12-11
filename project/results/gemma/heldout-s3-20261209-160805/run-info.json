@@ -1,0 +1,11 @@
+{
+  "model_folder": "gemma",
+  "label": "heldout-s3",
+  "started": "2026-12-09T16:08:05",
+  "ended": "2026-12-09T16:09:03",
+  "attempts": 36,
+  "finished_normally": false,
+  "server_models": [],
+  "server_json_mode": [],
+  "server_entries": 0
+}
