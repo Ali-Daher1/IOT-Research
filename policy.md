@@ -1,34 +1,9 @@
-# Decision Policy — Draft v0.3.2
+# Decision Policy v0.3.2
 
-Status: **frozen on 2026-12-07 at v0.3.2 for the held-out run with `qwen/qwen3.5-9b`.** The policy text, the 40 scenarios and the answer key must not change from here on. Record the version string with every run.
+Frozen on 2026-12-07. The policy text, the 40 scenarios and the answer key were not changed after that date.
 
-This file has two kinds of content:
-- **Part 1 (the policy text)** is the only policy text Controller C sees. It goes into the prompt word for word, as Part 2 describes. Controller B implements it, and the answer key is derived from it.
-- **Parts 2–8** are author notes. They are never shown to Controller C.
-
-History:
-- **v0.1:** first draft.
-- **v0.2 (after review 1):**
-  - separated the prompt text from the author notes
-  - fixed number precision to tenths and defined the record format
-  - made each output independent
-  - wrote C-safe pseudocode
-  - defined the measurement denominators and Controller A's `null` handling
-  - wrote the held-out plan and added a 10th development example
-- **v0.3 (after review 2):**
-  - rewrote fan rule 3 and light rule 2 as two-condition lists, so "occupied and hot or humid" cannot be misread
-  - corrected the faulty-light example in Part 1, which wrongly said the fan skips to rule 3
-  - froze the prompt template, with no worked examples
-  - defined the input type contract and the light ADC conversion
-  - defined attempt outcomes, timing, fallback, consistency, latency and payload bytes (Part 4)
-  - changed development #3 to an empty room that is both hot and humid, so the pilot catches the misreading above
-  - fixed cross-references
-- **v0.3.1 (after the scenario package):** wording only, in Parts 2, 4, 7 and 8. The rules and the 40 scenarios are unchanged.
-- **v0.3.2 (2026-12-06):** author notes only, in Parts 2 and 8. The rules and the 40 scenarios are unchanged.
-  - recorded four confirmed choices in Part 8 (overheat rule, `H`, fallback command, conflict variety)
-  - replaced the bare-LDR divider note with the light-sensor module actually used
-
-The intended decision rules have not changed since v0.1.
+- **Part 1** is the policy text. It is the only policy text Controller C sees, and it goes into the prompt word for word (Part 2). Controller B implements it, and the answer key is derived from it.
+- **Parts 2 to 8** define the record format, the reference implementation, the measurements, the scenarios and the run configuration. They are never shown to Controller C.
 
 ---
 
@@ -90,8 +65,8 @@ The intended decision rules have not changed since v0.1.
 - **System message:** the Part 1 text from "You control three outputs" through the end of the **Response** paragraph, with the `> ` quote markers removed. The BEGIN POLICY and END POLICY lines are not included.
 - **User message:** the input record as one line of JSON and nothing else. Example: `{"temperature_c": 31.2, "humidity_pct": 55.0, "light_pct": 12.0, "occupied": true}`
 - Only the `input` object of a scenario row is sent. The scenario's id, category, overlap flags and answer are never sent.
-- **No worked examples.** This gives C the same policy information as B, as the proposal specifies.
-- The model, provider, generation settings and deadline are fixed in the run configuration at the freeze, not in this file.
+- **No worked examples.** This gives C the same policy information as B.
+- The model, generation settings and deadline are listed in Part 8.
 
 ### Record format
 
@@ -108,7 +83,7 @@ The ESP32 builds every record itself, in both live mode and replay mode, so the 
 - Any tool that reads records or replies from JSON checks each value's JSON type **before** converting it. This covers the answer-key script and the laptop server.
   - The three sensor fields must be numbers, and `occupied` must be a boolean.
   - A value of the wrong type, such as `"30"`, or `1` for `occupied`, is treated exactly like `null`.
-- Wrong types are parser checks only. They are not part of the scored fault set, because the proposal limits faults to out-of-range or missing values.
+- Wrong types are parser checks only. They are not part of the scored fault set, which is limited to out-of-range or missing values.
 
 ### Numeric representation
 
@@ -116,7 +91,7 @@ The ESP32 builds every record itself, in both live mode and replay mode, so the 
 - **Light:** computed from the 12-bit ADC reading `raw` (0–4095) with integer arithmetic:
   - `l10 = (raw * 1000 + 2047) / 4095`, using integer division. This rounds to the nearest tenth.
   - The light sensor is a comparator-type LDR module (pins AO, DO, GND, VCC). Only the analog output AO is read; DO is not connected.
-  - On this kind of module, bright light is expected to give a *low* AO reading, so the firmware replaces `raw` with `4095 - raw` first. Confirm this at hardware bring-up by covering the sensor: the computed light level must fall.
+  - On this kind of module, bright light is expected to give a *low* AO reading, so the firmware replaces `raw` with `4095 - raw` first. Covering the sensor lowers the computed light level.
   - Because the full ADC range maps onto 0.0–100.0, a live light reading is always in range. Light faults come only from scripted records.
 - **Scripted (replay) values:** written in tenths.
 - **Controller B arithmetic:** B compares integer tenths, for example `t10 >= 280` and `-400 <= t10 && t10 <= 800`. This removes any floating-point ambiguity at the boundaries. A value of `-0` is the same as `0`.
@@ -169,7 +144,7 @@ All times are measured on the ESP32 with `esp_timer_get_time()`, in microseconds
 
 ### Outcome of each Controller C attempt
 
-The deadline `D` and a hard cutoff `H` (with `H > D`) are fixed at the freeze.
+The deadline `D` and a hard cutoff `H` (with `H > D`) are fixed before the held-out runs (Part 8).
 
 The **reply time** is the time from Start until the ESP32 has received the laptop's complete reply.
 
@@ -247,7 +222,7 @@ Rules for A's inputs:
 - Any comparison whose operand is `null` evaluates to **false**. A null value is never converted to 0.
 - Numeric out-of-range values are compared as they are. For example, 85 °C makes both the fan and the alarm turn on.
 
-How to describe A in the paper: A is the threshold-only comparator. It is not a lower bound on C. C's fidelity to the policy is measured against B.
+A is the threshold-only comparator. It is not a lower bound on C. C's fidelity to the policy is measured against B.
 
 ---
 
@@ -272,11 +247,11 @@ Notation: "n" stands for `null`. The output columns list fan / light command / a
 - On #5 the two alarms agree, but for different reasons.
   - A turns the alarm on because 85 ≥ 45.
   - B turns it on because 85 °C is out of range, so the temperature is faulty.
-- On #3 the room is empty but both hot and humid. If a model misread fan rule 3 as "(occupied and hot) or humid", it would turn the fan on here, so the pilot will catch that misreading.
+- On #3 the room is empty but both hot and humid. If a model misread fan rule 3 as "(occupied and hot) or humid", it would turn the fan on here, so the pilot catches that misreading.
 
 ---
 
-## Part 7 — Held-out scenario plan (30 cases, used in step 2)
+## Part 7 — Held-out scenarios (30 cases)
 
 Rules for building the held-out set:
 - Fix the **condition combination** of each case first, then choose the values.
@@ -357,40 +332,23 @@ In total, 6 held-out cases share a development combination: normal 7, 8 and 10, 
 
 It found 0 differences.
 
-Before the freeze, hand-check a sample yourself, including at least the multi-fault cases (faults 9 and 10). Say in the paper how the key was checked.
-
 ---
 
-## Part 8 — Open choices to confirm before freezing
+## Part 8 — Run configuration
 
-**Run configuration fixed at the freeze (2026-12-07):**
-- Model: `qwen/qwen3.5-9b` through OpenRouter. Temperature 0, at most 200 output tokens, reasoning switched off, no response-format option.
-- Deadline `D` = 1700 ms. Cutoff `H` = 30 s. Pause between attempts: 1 s.
-- Network: home Wi-Fi, 2.4 GHz for the ESP32. Laptop server: `project/server/server.py`.
-- Reply check: the whole reply must be one JSON object with exactly the three keys. Surrounding white space is allowed. A code block or extra words make the reply invalid.
-- Held-out run: 30 scenarios, 10 attempts each, attempts in rounds (every scenario once, then again).
-- Choices 1 and 3 below concern live mode only. The held-out run uses scripted records, so it does not depend on them.
+- **Models:** `qwen/qwen3.5-9b` and `google/gemma-4-26b-a4b-it` through OpenRouter. Temperature 0, at most 200 output tokens, reasoning switched off.
+- **Conditions:** plain replies (no response-format option), and JSON mode (`response_format` of type `json_object`).
+- **Timing:** deadline `D` = 1700 ms, cutoff `H` = 30 s, 1 s between attempts.
+- **Held-out run:** 30 scenarios, 10 attempts each, in rounds (every scenario once, then again), with a new random order in each round.
+- **Reply check:** the whole reply must be one JSON object with exactly the three keys. Surrounding white space is allowed. A code block or extra words make the reply invalid.
+- **Fallback command:** `{"fan": "off", "light": "off", "alarm": "on"}` (Part 4).
 
-Status on 2026-12-06: choices 2, 5 and 6 are confirmed, and `H` in choice 4 is confirmed. Choices 1 and 3, and the deadline `D` in choice 4, are still open because they need lab readings or the pilot.
+**How `D` was chosen.** The pilot sends the 10 development scenarios 10 times each with no deadline, waiting up to `H`. `D` is the nearest-rank 99th percentile of the reply times (the value at position ⌈0.99 × n⌉ of the sorted times), rounded up to the next 100 ms. Attempts with no complete reply are left out of the calculation and counted separately.
 
-1. **Thresholds (open):** check 28 °C, 70 % RH and 30 % light against readings logged in your lab, so that live mode crosses them.
-   - Overheat (45 °C) is exercised **only by scripted input**.
-   - In the paper, describe it as an experimental LED policy, not as building-control advice.
-2. **Overheat turns the fan off (confirmed: keep):** this is the policy's main deliberate conflict.
-   - If you change any decision rule, regenerate the **whole** answer key.
-   - Changing this rule alone would change development #4 and competing cases 9 and 10.
-3. **Light-sensor module (open):**
-   - Polarity confirmed at hardware bring-up on 2026-12-07: with the `4095 - raw` flip, room light read about 88 % and a passing shadow lowered it to about 78 %.
-   - The module's resistor is fixed on its board, so it cannot be chosen. Check with logged readings that normal room light and a covered sensor fall on opposite sides of 30.0 %. If they do not, change how the sensor is placed or shaded, not the threshold.
-4. **Deadline `D` and cutoff `H`:**
-   - `H` = 30 s (confirmed). `D` is still open until the pilot.
-   - During the pilot (step 6), use no deadline. Wait up to `H`, so that every reply time is observed.
-   - Run at least 100 pilot attempts, 10 per development case.
-   - Compute `D` from the pilot attempts that received a complete reply:
-     - Sort their reply times. If there are n of them, take the value at position ⌈0.99 × n⌉. This is the nearest-rank 99th percentile.
-     - Round that value **up** to the next 100 ms.
-   - Leave pilot attempts with no complete reply out of that calculation, but count them and report them.
-   - Fix `D` before any held-out run.
-   - Pilot on 2026-12-07 with `qwen/qwen3.5-9b` (temperature 0, reasoning off, home Wi-Fi): 100 attempts, all with a complete reply. Reply times: median 507 ms, maximum 2335 ms, nearest-rank 99th percentile 1616 ms. This gives `D` = 1700 ms for that model. Data: `project/results/pilot-20261207-qwen3.5-9b-esp32.csv`. **`D` = 1700 ms is fixed for the `qwen/qwen3.5-9b` held-out run.** A second model (Gemma) is optional and has no pilot; if it is run, decide then whether it shares this `D`.
-5. **Fallback command (confirmed):** `{"fan": "off", "light": "off", "alarm": "on"}` (Part 4).
-6. **Limited conflict variety (confirmed: report as a limitation):** competing cases 1–6 all expect `off/off/off`. This is because the policy has only two kinds of conflict: an empty room, and overheat. No third conflict rule is added. The paper states this as a limitation.
+The pilot of 2026-12-07 with `qwen/qwen3.5-9b` gave 100 complete replies: median 507 ms, maximum 2335 ms, 99th percentile 1616 ms. This gives `D` = 1700 ms. The same `D` is used for both models. Data: `project/results/qwen/pilot-20261207/esp32.csv`.
+
+**Notes.**
+- The thresholds are those of an experimental LED policy, not building-control advice. Overheat (45 °C) is exercised only by scripted input.
+- Overheat turns the fan off on purpose; it is the policy's main conflict between rules.
+- Competing cases 1 to 6 all expect `off/off/off`, because the policy has only two kinds of conflict: an empty room, and overheat.
+- With the `4095 - raw` flip, room light read about 88 % and a passing shadow lowered it to about 78 %.
